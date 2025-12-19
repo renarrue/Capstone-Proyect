@@ -437,7 +437,9 @@ def fetch_all_users():
                 'password_hash': user['password_hash']
             }
         return users_dict
-    except: return {}
+    except Exception as e:
+        logger.error(f"Error fetching users from database: {e}")
+        return {}
 
 # --- SIDEBAR ---
 with st.sidebar:
